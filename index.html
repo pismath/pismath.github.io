@@ -43,10 +43,6 @@ dt{font-weight:900}
 dd b{color:var(--red)}
 .last{margin-top:20px;font-weight:500}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.q{border:2px solid var(--ink)}
-.q>p{padding:20px 20px 18px;font-size:17.5px;line-height:1.85}
-.q i,.sol i{font-family:"Times New Roman",Times,serif;font-size:1.08em}
-.q sup,.sol sup{font-size:.68em;line-height:0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--paper);font-weight:700;padding:15px 20px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";flex:none;font-size:24px;line-height:1;font-weight:500;transition:transform .34s cubic-bezier(.4,0,.2,1)}
@@ -54,9 +50,6 @@ details[data-on]>summary::after,details[open]:not([data-js])>summary::after{tran
 summary{-webkit-tap-highlight-color:transparent;transition:color .25s}
 details[data-js]{overflow:hidden}
 summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.sol{padding:20px;display:grid;gap:12px}
-.sol svg{width:100%;max-width:420px;height:auto;display:block}
-.sol .ans{font-weight:900;font-size:22px;color:var(--red)}
 .more{border-top:3px solid var(--ink)}
 .more>details{border-bottom:1px solid var(--line)}
 .more>details>summary{background:none;color:var(--ink);font-weight:900;font-size:21px;letter-spacing:-.035em;line-height:1.35;padding:21px 0}
@@ -66,7 +59,6 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .in2 ul{border-top:0}
 .in2 li{padding:9px 0;border-bottom:0}
 .in2 li b{display:block}
-main .q p{margin:0}
 footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px}
 footer .wrap{padding-block:20px 40px}
 </style>
@@ -94,22 +86,7 @@ footer .wrap{padding-block:20px 40px}
     <details><summary>질문은 몇 번이고 받습니다</summary><div class="in2">
       <p>질문 개수에는 제한이 없습니다. 같은 문제를 열 번 물어봐도 다시 설명해 줍니다.</p></div></details>
     <details><summary>문제를 직접 만듭니다</summary><div class="in2">
-      <p>학교 시험을 처음부터 끝까지 풀고 분석해서, 거기에 맞춘 문제를 새로 만듭니다. PIS가 만든 문제, 하나 풀어 볼까요?</p>
-    <div class="q">
-      <p>최고차항의 계수가 1인 사차함수 <i>f</i>(<i>x</i>)가 모든 실수 <i>x</i>에 대하여 <i>f</i>(−<i>x</i>)&nbsp;=&nbsp;<i>f</i>(<i>x</i>)를 만족시킨다. 실수 <i>t</i>에 대하여 함수 |<i>f</i>(<i>x</i>)&nbsp;−&nbsp;<i>t</i>|가 미분가능하지 않은 실수 <i>x</i>의 개수를 <i>h</i>(<i>t</i>)라 하자. 함수 <i>h</i>(<i>t</i>)가 불연속인 <i>t</i>의 값이 −4와 5뿐일 때, <i>f</i>(3)의 값을 구하시오.</p>
-      <details class="in"><summary>풀이 보기</summary>
-        <div class="sol">
-          <p>|<i>f</i>(<i>x</i>)&nbsp;−&nbsp;<i>t</i>|는 곡선이 직선 <i>y</i>&nbsp;=&nbsp;<i>t</i>를 <b>뚫고 지나가는 점</b>에서만 꺾입니다. 살짝 닿기만 하는 점에서는 꺾이지 않아요.</p>
-          <svg viewBox="0 0 440 185" role="img" aria-label="y=f(x) 그래프와 두 직선 y=5, y=-4">
-<g stroke="#171314" stroke-width="1.2"><line x1="20" y1="118.0" x2="400" y2="118.0"/><line x1="210" y1="6" x2="210" y2="180"/></g>
-<g stroke="#e21e24" stroke-width="1.6" stroke-dasharray="6 5"><line x1="30" y1="71.0" x2="380" y2="71.0"/><line x1="30" y1="155.6" x2="380" y2="155.6"/></g>
-<polyline points="47.6,15.2 50.3,31.2 53.0,46.0 55.7,59.6 58.4,72.1 61.1,83.6 63.8,94.0 66.5,103.4 69.2,111.9 71.9,119.5 74.6,126.3 77.3,132.2 80.0,137.4 82.8,141.8 85.5,145.5 88.2,148.6 90.9,151.1 93.6,153.0 96.3,154.4 99.0,155.2 101.7,155.6 104.4,155.5 107.1,155.0 109.8,154.2 112.5,153.0 115.2,151.5 118.0,149.6 120.7,147.6 123.4,145.3 126.1,142.8 128.8,140.1 131.5,137.3 134.2,134.3 136.9,131.2 139.6,128.1 142.3,124.9 145.0,121.6 147.7,118.3 150.4,115.0 153.1,111.8 155.9,108.5 158.6,105.4 161.3,102.3 164.0,99.2 166.7,96.3 169.4,93.5 172.1,90.8 174.8,88.2 177.5,85.8 180.2,83.5 182.9,81.4 185.6,79.5 188.3,77.7 191.0,76.2 193.8,74.8 196.5,73.7 199.2,72.7 201.9,72.0 204.6,71.4 207.3,71.1 210.0,71.0 212.7,71.1 215.4,71.4 218.1,72.0 220.8,72.7 223.5,73.7 226.2,74.8 229.0,76.2 231.7,77.7 234.4,79.5 237.1,81.4 239.8,83.5 242.5,85.8 245.2,88.2 247.9,90.8 250.6,93.5 253.3,96.3 256.0,99.2 258.7,102.3 261.4,105.4 264.1,108.5 266.9,111.8 269.6,115.0 272.3,118.3 275.0,121.6 277.7,124.9 280.4,128.1 283.1,131.2 285.8,134.3 288.5,137.3 291.2,140.1 293.9,142.8 296.6,145.3 299.3,147.6 302.0,149.6 304.8,151.5 307.5,153.0 310.2,154.2 312.9,155.0 315.6,155.5 318.3,155.6 321.0,155.2 323.7,154.4 326.4,153.0 329.1,151.1 331.8,148.6 334.5,145.5 337.2,141.8 340.0,137.4 342.7,132.2 345.4,126.3 348.1,119.5 350.8,111.9 353.5,103.4 356.2,94.0 358.9,83.6 361.6,72.1 364.3,59.6 367.0,46.0 369.7,31.2 372.4,15.2" fill="none" stroke="#171314" stroke-width="2.4"/>
-<g font-family="Noto Sans KR,sans-serif" font-size="14" font-weight="700" fill="#e21e24"><text x="386" y="76.0">t = 5</text><text x="386" y="160.6">t = −4</text></g></svg>
-          <p>직선을 위로 올려 보면 꺾이는 점의 개수가 0 → 4 → 2로 바뀌고, 바뀌는 높이는 극솟값과 극댓값 두 군데뿐입니다. 그래서 극솟값은 −4, 극댓값은 5입니다.</p>
-          <p><i>f</i>(<i>x</i>)&nbsp;=&nbsp;<i>x</i><sup>4</sup>&nbsp;+&nbsp;<i>ax</i><sup>2</sup>&nbsp;+&nbsp;<i>b</i>로 놓으면 <i>b</i>&nbsp;=&nbsp;5이고, 극솟값이 5&nbsp;−&nbsp;<i>a</i><sup>2</sup>/4&nbsp;=&nbsp;−4이고 <i>a</i>&nbsp;&lt;&nbsp;0이므로 <i>a</i>&nbsp;=&nbsp;−6입니다.</p>
-          <p class="ans"><i>f</i>(3) = 81 − 54 + 5 = 32</p>
-        </div></details>
-    </div></div></details>
+      <p>학교 시험을 처음부터 끝까지 풀고 분석해서, 거기에 맞춘 문제를 새로 만듭니다.</p></div></details>
     <details><summary>이것만은 지켜 주세요</summary><div class="in2">
       <ul>
         <li><b>지각</b> 늦을 것 같으면 미리 연락만 주세요. 연락 없이 늦으면 혼납니다. :-)</li>
