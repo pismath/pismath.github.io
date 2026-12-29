@@ -50,8 +50,10 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .q sup,.sol sup{font-size:.68em;line-height:0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--paper);font-weight:700;padding:15px 20px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:24px;line-height:1;font-weight:500}
-details[open] summary::after{content:"\2212"}
+summary::after{content:"+";flex:none;font-size:24px;line-height:1;font-weight:500;transition:transform .34s cubic-bezier(.4,0,.2,1)}
+details[data-on]>summary::after,details[open]:not([data-js])>summary::after{transform:rotate(45deg)}
+summary{-webkit-tap-highlight-color:transparent;transition:color .25s}
+details[data-js]{overflow:hidden}
 summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .sol{padding:20px;display:grid;gap:12px}
 .sol svg{width:100%;max-width:420px;height:auto;display:block}
@@ -60,7 +62,7 @@ summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .more>details{border-bottom:1px solid var(--line)}
 .more>details>summary{background:none;color:var(--ink);font-weight:900;font-size:21px;letter-spacing:-.035em;line-height:1.35;padding:21px 0}
 .more>details>summary::after{font-size:30px;color:var(--red)}
-.more>details[open]>summary{color:var(--red)}
+.more>details[data-on]>summary,.more>details[open]:not([data-js])>summary{color:var(--red)}
 .in2{display:grid;gap:16px;padding:0 0 28px}
 .in2 ul{border-top:0}
 .in2 li{padding:9px 0;border-bottom:0}
@@ -121,5 +123,30 @@ footer .wrap{padding-block:20px 40px}
     <p>이 주소를 받으신 카톡으로 편하게 말씀해 주세요. 수업 중에는 답이 늦을 수 있어요. 수업이 끝나면 꼭 연락드릴게요.</p></section>
 </main>
 <footer><div class="wrap">중등 고등 수학 · 개인과외교습자 신고번호 제○○○○호 · 교습과목 수학 · 교습비 8회 <span style="white-space:nowrap">70만 원</span></div></footer>
+<script>
+// 누르면 부드럽게 열리고 닫힘. 움직임 줄이기를 켠 기기에서는 바로 열림
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('details').forEach(function(d){
+    var head=d.querySelector('summary'),body=head.nextElementSibling,run=null,fade=null;
+    if(!d.animate)return;
+    d.setAttribute('data-js','');
+    if(d.open)d.setAttribute('data-on','');
+    head.addEventListener('click',function(e){
+      e.preventDefault();
+      var opening=!d.hasAttribute('data-on'),from=d.offsetHeight;
+      if(run)run.cancel(); if(fade)fade.cancel();
+      d.toggleAttribute('data-on',opening);
+      if(still.matches){d.open=opening;return;}
+      if(opening)d.open=true;
+      var edge=d.offsetHeight-d.clientHeight,to=opening?d.offsetHeight:head.offsetHeight+edge;
+      var time=Math.min(560,340+Math.abs(to-from)*.25),ease='cubic-bezier(.4,0,.2,1)';
+      run=d.animate([{height:from+'px'},{height:to+'px'}],{duration:time,easing:ease});
+      fade=body.animate(opening?[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:opening?time:time*.6,easing:ease,fill:opening?'none':'forwards'});
+      run.onfinish=function(){run=null;if(!opening){d.open=false;fade.cancel();}};
+    });
+  });
+})();
+</script>
 </body>
 </html>
